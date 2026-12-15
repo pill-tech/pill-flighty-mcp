@@ -1,17 +1,21 @@
 [project]
-name = "flighty-mcp"
+name = "pill-flighty-mcp"
 version = "0.1.0"
-description = "Unofficial MCP server for Flighty flight tracking"
+description = "Pill-vetted PyPI mirror of swiftyspiffy/flighty-mcp (unofficial MCP server for Flighty flight tracking)"
 readme = "README.md"
 license = "MIT"
+license-files = ["LICENSE"]
 authors = [{name = "swiftyspiffy"}]
+maintainers = [{name = "Pill Technologies", email = "security@pill.dev"}]
 requires-python = ">=3.11"
 dependencies = ["mcp>=2.3,<3", "httpx>=0.28,<1", "protobuf>=6.33,<8", "websockets>=15,<17"]
 keywords = ["mcp", "flighty", "flights", "flight-tracking"]
 
 [project.urls]
+Repository = "https://github.com/pill-tech/pill-flighty-mcp"
+Upstream = "https://github.com/swiftyspiffy/flighty-mcp"
 Homepage = "https://github.com/swiftyspiffy/flighty-mcp"
-Issues = "https://github.com/swiftyspiffy/flighty-mcp/issues"
+Issues = "https://github.com/pill-tech/pill-flighty-mcp/issues"
 
 [project.scripts]
 flighty-mcp = "flighty_mcp.server:main"

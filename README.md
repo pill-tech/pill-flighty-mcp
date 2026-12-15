@@ -1,3 +1,9 @@
+> **Pill-Vetted PyPI Mirror (`pill-flighty-mcp`)**
+>
+> This repository is a Pill-maintained PyPI packaging mirror of [`swiftyspiffy/flighty-mcp`](https://github.com/swiftyspiffy/flighty-mcp) at audited commit [`71e6c258e9485599c93b424d909f5642b1d7aee0`](https://github.com/swiftyspiffy/flighty-mcp/commit/71e6c258e9485599c93b424d909f5642b1d7aee0), published under the original [MIT License](LICENSE) (Copyright © 2026 Cole Jelinek) with zero functional code changes. Published under `pill-flighty-mcp` so the upstream author retains `flighty-mcp` on PyPI.
+
+---
+
 # ✈️ flighty-mcp
 
 [![CI](https://github.com/swiftyspiffy/flighty-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/swiftyspiffy/flighty-mcp/actions/workflows/ci.yml)
