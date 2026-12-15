@@ -27,20 +27,31 @@ jobs:
           uv run python - <<'EOF'
           import asyncio
           from flighty_mcp.client import FlightyClient, WritesDisabled
+          from flighty_mcp.config import Settings
           from flighty_mcp.endpoints import ENDPOINTS
 
           async def main() -> None:
-              client = FlightyClient(token="dummy-test-token", allow_writes=False, allow_telemetry=False)
+              settings = Settings.from_env()
+              assert not settings.allow_writes
+              assert not settings.allow_account_deletion
+              assert not settings.allow_telemetry
+              client = FlightyClient(settings)
               non_ro = [ep for ep in ENDPOINTS.values() if not ep.read_only]
               assert len(non_ro) >= 19, f"Expected >=19 non-read-only endpoints, got {len(non_ro)}"
               for ep in non_ro:
                   try:
-                      await client.request(ep.name)
+                      await client.request(ep.name, "dummy-test-token")
                   except WritesDisabled:
                       pass
                   else:
                       raise AssertionError(f"Endpoint {ep.name} did not raise WritesDisabled")
-              print(f"Verified WritesDisabled across {len(non_ro)} non-read-only endpoints")
+              try:
+                  await client.apply_changes("dummy-test-token", [{}])
+              except WritesDisabled:
+                  pass
+              else:
+                  raise AssertionError("apply_changes did not raise WritesDisabled")
+              print(f"Verified WritesDisabled across {len(non_ro)} non-read-only endpoints + apply_changes")
 
           asyncio.run(main())
           EOF
