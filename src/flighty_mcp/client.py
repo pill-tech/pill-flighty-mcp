@@ -261,7 +261,7 @@ class FlightyClient:
                 transport=self.transport,
                 timeout=self.settings.timeout,
                 follow_redirects=False,
-                trust_env=False,
+                trust_env=self.settings.trust_env_proxy,
             ) as http:
                 async with http.stream(
                     endpoint.method,

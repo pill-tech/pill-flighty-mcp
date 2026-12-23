@@ -1,6 +1,6 @@
 [project]
 name = "pill-flighty-mcp"
-version = "0.1.0"
+version = "0.1.1"
 description = "Pill-vetted PyPI mirror of swiftyspiffy/flighty-mcp (unofficial MCP server for Flighty flight tracking)"
 readme = "README.md"
 license = "MIT"

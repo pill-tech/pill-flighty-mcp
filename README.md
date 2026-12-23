@@ -1,6 +1,6 @@
 > **Pill-Vetted PyPI Mirror (`pill-flighty-mcp`)**
 >
-> This repository is a Pill-maintained PyPI packaging mirror of [`swiftyspiffy/flighty-mcp`](https://github.com/swiftyspiffy/flighty-mcp) at audited commit [`71e6c258e9485599c93b424d909f5642b1d7aee0`](https://github.com/swiftyspiffy/flighty-mcp/commit/71e6c258e9485599c93b424d909f5642b1d7aee0), published under the original [MIT License](LICENSE) (Copyright © 2026 Cole Jelinek) with zero functional code changes. Published under `pill-flighty-mcp` so the upstream author retains `flighty-mcp` on PyPI.
+> This repository is a Pill-maintained PyPI packaging mirror of [`swiftyspiffy/flighty-mcp`](https://github.com/swiftyspiffy/flighty-mcp) at audited commit [`71e6c258e9485599c93b424d909f5642b1d7aee0`](https://github.com/swiftyspiffy/flighty-mcp/commit/71e6c258e9485599c93b424d909f5642b1d7aee0), published under the original [MIT License](LICENSE) (Copyright © 2026 Cole Jelinek) with one functional patch: `FLIGHTY_TRUST_ENV_PROXY` (added in `0.1.1`). It defaults to `false`, which keeps upstream's behavior of ignoring proxy environment variables; set it to `true` to send Flighty API and websocket traffic through the proxy named in the standard environment variables (`HTTPS_PROXY`, `NO_PROXY`). Published under `pill-flighty-mcp` so the upstream author retains `flighty-mcp` on PyPI.
 
 ---
 
@@ -222,6 +222,7 @@ telemetry when asked; that is allowed by default. To refuse all of it, set
 | `FLIGHTY_ALLOW_WRITES` | `true` | Set to `false` for read-only access |
 | `FLIGHTY_ALLOW_ACCOUNT_DELETION` | `false` | Separate account-deletion permission |
 | `FLIGHTY_ALLOW_TELEMETRY` | `true` | Set to `false` to refuse app telemetry submissions |
+| `FLIGHTY_TRUST_ENV_PROXY` | `false` | Set to `true` to honor standard proxy/TLS environment variables (`HTTPS_PROXY`, `NO_PROXY`, `SSL_CERT_FILE`) |
 | `FLIGHTY_CACHE_TTL` | `120` | Account cache lifetime in seconds |
 | `FLIGHTY_TIMEOUT` | `60` | Upstream request timeout in seconds |
 | `FLIGHTY_MAX_PAGES` | `100` | Maximum pages per account sync |

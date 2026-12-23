@@ -49,6 +49,8 @@ class Settings:
     allow_writes: bool = True
     allow_account_deletion: bool = False
     allow_telemetry: bool = True
+    # Opt-in only: proxies named in the environment are otherwise ignored.
+    trust_env_proxy: bool = False
     timeout: float = 60.0
     cache_ttl: float = 120.0
     max_pages: int = 100
@@ -66,6 +68,7 @@ class Settings:
                 allow_writes=env_bool("FLIGHTY_ALLOW_WRITES", default=True),
                 allow_account_deletion=env_bool("FLIGHTY_ALLOW_ACCOUNT_DELETION"),
                 allow_telemetry=env_bool("FLIGHTY_ALLOW_TELEMETRY", default=True),
+                trust_env_proxy=env_bool("FLIGHTY_TRUST_ENV_PROXY", default=False),
                 timeout=float(os.environ.get("FLIGHTY_TIMEOUT", "60")),
                 cache_ttl=float(os.environ.get("FLIGHTY_CACHE_TTL", "120")),
                 max_pages=int(os.environ.get("FLIGHTY_MAX_PAGES", "100")),

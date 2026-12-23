@@ -730,7 +730,11 @@ def create_server(client: FlightyClient | None = None) -> MCPServer:
         try:
             async with asyncio.timeout(timeout_seconds):
                 async with connect(
-                    WEBSOCKET_URL, proxy=None, open_timeout=10, max_size=1024 * 1024
+                    WEBSOCKET_URL,
+                    # True reads the proxy from the environment; None never uses one.
+                    proxy=True if api.settings.trust_env_proxy else None,
+                    open_timeout=10,
+                    max_size=1024 * 1024,
                 ) as socket:
                     await socket.send(
                         proto.encode(
