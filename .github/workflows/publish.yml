@@ -9,12 +9,22 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify release tag is on main
+        run: |
+          set -euo pipefail
+          git rev-parse --verify origin/main >/dev/null
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: "3.13"
+          enable-cache: false
       - run: uv sync --locked
       - run: uv run pytest
       - name: Verify read-only write-blocking enforcement
@@ -75,7 +85,8 @@ jobs:
   publish:
     name: Publish pill-flighty-mcp to PyPI
     needs: [build]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     environment:
       name: pypi
       url: https://pypi.org/p/pill-flighty-mcp
